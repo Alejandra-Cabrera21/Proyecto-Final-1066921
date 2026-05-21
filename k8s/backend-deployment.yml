@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: proyecto-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MONGO_URI
+              #value: "mongodb://app_user:AppSecret2026!@db:27017/astronomia_db"
+
+              value: "mongodb://admin:SuperSecret2026!@db:27017/astronomia_db?authSource=admin"
+
+            - name: FLASK_ENV
+              value: "development"
+            - name: FLASK_SECRET_KEY
+              value: "clave-secreta-astronomia-2026"

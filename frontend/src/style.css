@@ -1,0 +1,25 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #f7f5f2;
+  --bg2:    #ffffff;
+  --border: #e0dbd4;
+  --accent: #5c4a32;
+  --text:   #2d2416;
+  --text2:  #8a7d6e;
+  --green:  #4a7c59;
+  --red:    #9b3a2e;
+  --sans:   'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button  { font-family: var(--sans); cursor: pointer; border: none; outline: none; }
+input, textarea, select { font-family: var(--sans); outline: none; }

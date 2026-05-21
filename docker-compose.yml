@@ -1,0 +1,66 @@
+version: "3.9"
+
+# ============================================================
+# Proyecto Final - Virtualización
+# Bitácora Astronómica: Vue + Flask + MongoDB
+# ============================================================
+
+services:
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: astro_frontend
+    ports:
+      - "8321:80"
+    depends_on:
+      - backend
+    networks:
+      - astro_net
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: astro_backend
+    ports:
+      - "8322:5000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - FLASK_ENV=${FLASK_ENV}
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY}
+    networks:
+      - astro_net
+    restart: unless-stopped
+
+  db:
+    image: mongo:7.0
+    container_name: astro_db
+    # MongoDB NO expuesto al exterior
+    env_file:
+      - .env
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MONGO_INITDB_DATABASE}
+    volumes:
+      - mongo_data:/data/db
+      - ./database/init.js:/docker-entrypoint-initdb.d/init.js:ro
+    networks:
+      - astro_net
+    restart: unless-stopped
+
+networks:
+  astro_net:
+    driver: bridge
+    name: astro_net
+
+volumes:
+  mongo_data:
+    name: astro_mongo_data
